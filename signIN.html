@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل مستخدم جديد</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+ :root {
+  --primary-gold: #d4af37;
+  --secondary-gold: #c19a6b;
+  --nile-blue: #5c3a21;
+  --light-sand: #fdf3dc;
+  --dark-brown: #3b2e2a;
+  --highlight: #f4c078;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(to bottom right, var(--light-sand), var(--secondary-gold));
+  color: var(--dark-brown);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  direction: rtl;
+}
+
+.container {
+  background-color: white;
+  padding: 40px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--primary-gold);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: var(--nile-blue);
+  font-weight: bold;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px 45px 12px 15px;
+  background-color: #fffdf7;
+  border: 1px solid var(--secondary-gold);
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--dark-brown);
+}
+
+.input-group i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary-gold);
+}
+
+.show-hide {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  cursor: pointer;
+}
+
+.error-message {
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 5px;
+  display: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary-gold);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: var(--secondary-gold);
+  color: white;
+}
+
+.loader, .success {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.loader {
+  color: var(--nile-blue);
+  display: none;
+}
+
+.success {
+  color: var(--highlight);
+  display: none;
+}
+.input-group input,
+.input-group select {
+  width: 86%;
+  padding: 12px 50px 12px 15px;
+  background-color: #fffef7;
+  border: 2px solid var(--secondary-gold);
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--dark-brown);
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+  box-shadow: 0 2px 4px rgba(212, 175, 55, 0.1);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 8px var(--primary-gold);
+  background-color: #fff;
+}
+
+.input-group i {
+  font-size: 16px;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary-gold);
+  pointer-events: none;
+}
+
+.show-hide {
+  font-size: 14px;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--nile-blue);
+  cursor: pointer;
+}
+.select-input{
+  width: 100% !important;
+}
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>تسجيل مستخدم جديد</h2>
+  <form id="registerForm" onsubmit="return validateForm()">
+    <div class="input-group">
+      <input type="text" id="name" placeholder="الاسم الكامل">
+      <i class="fa fa-user"></i>
+      <div class="error-message" id="nameError">الرجاء إدخال الاسم</div>
+    </div>
+
+    <div class="input-group">
+      <input type="email" id="email" placeholder="البريد الإلكتروني">
+      <i class="fa fa-envelope"></i>
+      <div class="error-message" id="emailError">أدخل بريد إلكتروني صحيح</div>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" placeholder="كلمة المرور">
+      <i class="fa fa-lock"></i>
+      <i class="fa fa-eye show-hide" onclick="togglePassword('password', this)"></i>
+      <div class="error-message" id="passwordError">كلمة المرور مطلوبة</div>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="confirmPassword" placeholder="تأكيد كلمة المرور">
+      <i class="fa fa-lock"></i>
+      <i class="fa fa-eye show-hide" onclick="togglePassword('confirmPassword', this)"></i>
+      <div class="error-message" id="confirmPasswordError">كلمتا المرور غير متطابقتين</div>
+    </div>
+
+    <div class="input-group">
+      <input type="number" id="age" placeholder="العمر">
+      <i class="fa fa-calendar"></i>
+      <div class="error-message" id="ageError">أدخل عمرك (يجب أن يكون ≥ 10)</div>
+    </div>
+
+    <div class="input-group">
+      <select id="gender" class="select-input">
+        <option value="">اختر الجنس</option>
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+      </select>
+      <i class="fa fa-venus-mars"></i>
+      <div class="error-message" id="genderError">الرجاء اختيار الجنس</div>
+    </div>
+
+    <div class="input-group">
+      <select id="country" class="select-input">
+        <option value="">اختر الدولة</option>
+        <option value="مصر">مصر</option>
+        <option value="السعودية">السعودية</option>
+        <option value="الإمارات">الإمارات</option>
+        <option value="الأردن">الأردن</option>
+        <option value="دولة أخرى">دولة أخرى</option>
+      </select>
+      <i class="fa fa-globe"></i>
+      <div class="error-message" id="countryError">الرجاء اختيار الدولة</div>
+    </div>
+
+    <button type="submit">تسجيل</button>
+    <div class="loader" id="loader">⏳ جارٍ معالجة البيانات...</div>
+    <div class="success" id="successMessage">✅ تم التسجيل بنجاح!</div>
+  </form>
+</div>
+
+<script>
+  function togglePassword(fieldId, icon) {
+    const field = document.getElementById(fieldId);
+    if (field.type === "password") {
+      field.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      field.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  }
+
+  function validateForm() {
+    let isValid = true;
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const confirmPassword = document.getElementById("confirmPassword").value.trim();
+    const age = parseInt(document.getElementById("age").value.trim());
+    const gender = document.getElementById("gender").value;
+    const country = document.getElementById("country").value;
+
+    const setError = (id, condition) => {
+      document.getElementById(id).style.display = condition ? "block" : "none";
+      if (condition) isValid = false;
+    }
+
+    setError("nameError", name === "");
+    setError("emailError", !email.includes("@"));
+    setError("passwordError", password === "");
+    setError("confirmPasswordError", password !== confirmPassword);
+    setError("ageError", isNaN(age) || age < 10);
+    setError("genderError", gender === "");
+    setError("countryError", country === "");
+
+    if (!isValid) return false;
+
+    document.getElementById("loader").style.display = "block";
+
+    setTimeout(() => {
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("successMessage").style.display = "block";
+      document.getElementById("registerForm").reset();
+    }, 2000);
+
+    return false;
+  }
+</script>
+
+</body>
+</html>
